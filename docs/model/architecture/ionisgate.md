@@ -11,8 +11,8 @@ description: >-
 !!! success "Production: IONIS V22-gamma + PhysicsOverrideLayer"
     IonisGate architecture validated with V22-gamma production checkpoint.
 
-    - **Pearson**: +0.492
-    - **RMSE**: 0.821σ (~5.5 dB)
+    - **Pearson**: +0.459
+    - **RMSE**: 0.835σ (~5.6 dB)
     - **KI7MT operator tests**: 17/17 PASS
     - **TST-900 band x time**: 9/11
     - **Parameters**: 205,621

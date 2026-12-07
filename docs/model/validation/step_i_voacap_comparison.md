@@ -217,7 +217,7 @@ reference model exists. See the [Validation Overview](index.md) for the mode-awa
 recall staircase.
 
 !!! info "V22-gamma Note"
-    This is a V20 historical validation report. V22-gamma (Pearson +0.492,
-    RMSE 0.821σ) inherits V20's core physics and improves on it with solar
+    This is a V20 historical validation report. V22-gamma (Pearson +0.459,
+    RMSE 0.835σ) inherits V20's core physics and improves on it with solar
     depression features and PhysicsOverrideLayer. The VOACAP comparison
     methodology and results validated here remain foundational.
