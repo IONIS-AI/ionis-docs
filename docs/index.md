@@ -2,7 +2,7 @@
 template: home.html
 description: >-
   IONIS predicts HF propagation using physics-constrained neural networks trained
-  on 14 billion real amateur radio observations. Open source, self-hosted,
+  on signatures built from 10.2 billion real amateur radio observations. Open source, self-hosted,
   outperforms VOACAP by 20 percentage points on live PSK Reporter data.
 ---
 
@@ -50,7 +50,7 @@ observational data reveals what actually happens.
 
 IONIS is built on four pillars:
 
-1. **Massive observational data**: 14B+ radio contacts from four independent networks (WSPR, RBN, contest logs, and PSK Reporter)
+1. **Massive observational data**: 10.2 billion observations from five sources (WSPR, RBN, PSK Reporter, contest logs and DXpeditions), summarised into 175 million propagation signatures
 2. **Neural network with physics constraints**: The model can't violate known ionospheric physics
 3. **Mode-aware prediction**: One SNR prediction yields six operational verdicts (WSPR, FT8, CW, RTTY, SSB)
 4. **Closed-loop validation**: Live [PSK Reporter](https://pskreporter.info) data continuously scores the model against observations it has never seen
