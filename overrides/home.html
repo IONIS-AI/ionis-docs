@@ -548,6 +548,8 @@
       <a href="https://github.com/IONIS-AI" target="_blank">IONIS-AI</a>
       <a href="https://ham-stats.com" target="_blank">Ham Stats</a>
       <a href="https://pypi.org/search/?q=qso-graph" target="_blank">PyPI</a>
+      <a href="https://huggingface.co/ionis-ai" target="_blank">Hugging Face</a>
+      <a href="https://huggingface.co/spaces/ionis-ai/path-prediction" target="_blank" class="nav-docs">Try It</a>
       <a href="papers/" class="nav-docs">Research</a>
       <a href="model/" class="nav-docs">Documentation</a>
     </nav>
@@ -571,7 +573,7 @@
     </div>
 
     <div class="overlay tagline">
-      <p>14 billion observations. One prediction.</p>
+      <p><span id="hero-obs">23</span> billion observations. One prediction.</p>
       <div class="stat">WSPR &middot; RBN &middot; Contest &middot; PSK Reporter &middot; Solar &middot; IRI-2020</div>
     </div>
 
@@ -724,63 +726,95 @@
 
         <!-- MCP Fleet -->
         <div class="card reveal" style="grid-column: 1 / -1;">
-          <h3>MCP Server Fleet &mdash; 14 Servers, 87 Tools, All Open Source</h3>
+          <h3>MCP Server Fleet &mdash; 22 Servers, 156 Tools, All Open Source</h3>
           <div class="fleet-grid">
             <div class="fleet-item">
               <div class="name">ionis-mcp</div>
-              <div class="tools">11 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">solar-mcp</div>
-              <div class="tools">6 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">wspr-mcp</div>
-              <div class="tools">8 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">pota-mcp</div>
-              <div class="tools">7 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">sota-mcp</div>
-              <div class="tools">4 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">iota-mcp</div>
-              <div class="tools">6 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">hamqth-mcp</div>
-              <div class="tools">7 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">qrz-mcp</div>
-              <div class="tools">5 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">lotw-mcp</div>
-              <div class="tools">5 tools</div>
-            </div>
-            <div class="fleet-item">
-              <div class="name">eqsl-mcp</div>
-              <div class="tools">5 tools</div>
+              <div class="tools">12 tools</div>
             </div>
             <div class="fleet-item">
               <div class="name">adif-mcp</div>
               <div class="tools">8 tools</div>
             </div>
             <div class="fleet-item">
-              <div class="name">n1mm-mcp</div>
+              <div class="name">cq-zones-mcp</div>
+              <div class="tools">6 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">darc-dok-mcp</div>
+              <div class="tools">6 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">dxe-mcp</div>
+              <div class="tools">1 tool</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">eme-mcp</div>
+              <div class="tools">5 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">eqsl-mcp</div>
+              <div class="tools">6 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">hamqth-mcp</div>
               <div class="tools">8 tools</div>
             </div>
             <div class="fleet-item">
-              <div class="name">qsp-mcp</div>
-              <div class="tools">relay</div>
+              <div class="name">iota-mcp</div>
+              <div class="tools">7 tools</div>
             </div>
             <div class="fleet-item">
-              <div class="name">inbox-mcp</div>
+              <div class="name">itu-zones-mcp</div>
+              <div class="tools">6 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">jt-mcp</div>
+              <div class="tools">7 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">lotw-mcp</div>
+              <div class="tools">6 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">meteor-mcp</div>
+              <div class="tools">7 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">n1mm-mcp</div>
+              <div class="tools">12 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">netlogger-mcp</div>
+              <div class="tools">6 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">omiss-mcp</div>
+              <div class="tools">14 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">pota-mcp</div>
+              <div class="tools">11 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">qrz-mcp</div>
+              <div class="tools">6 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">qso-graph-contest-mcp</div>
+              <div class="tools">1 tool</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">solar-mcp</div>
+              <div class="tools">7 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">sota-mcp</div>
               <div class="tools">5 tools</div>
+            </div>
+            <div class="fleet-item">
+              <div class="name">wspr-mcp</div>
+              <div class="tools">9 tools</div>
             </div>
           </div>
         </div>
@@ -794,6 +828,8 @@
         <a href="papers/">Research</a>
         <a href="https://ham-stats.com" target="_blank">Ham Stats</a>
         <a href="https://pypi.org/search/?q=qso-graph" target="_blank">PyPI</a>
+        <a href="https://huggingface.co/ionis-ai" target="_blank">Hugging Face</a>
+        <a href="https://huggingface.co/spaces/ionis-ai/path-prediction" target="_blank">Try It</a>
       </div>
       <div class="copyright reveal">
         KI7MT Sovereign AI Lab &middot; No cloud dependencies &middot; All data self-hosted
@@ -805,6 +841,24 @@
   <!-- ════════════════════════════════════════════════════════ -->
   <!-- Three.js — Photorealistic Earth + HF Propagation         -->
   <!-- ════════════════════════════════════════════════════════ -->
+  <!-- Runs before the 3D globe and without it, so the readouts show and the page never sits on
+       "Loading Earth..." when the globe can't start (no WebGL, or the three.js download blocked).
+       scripts/update_landing.py rewrites the two textContent values below on every update. -->
+  <script>
+    (function () {
+      const hudSfi = document.getElementById('hud-sfi');
+      const hudKp = document.getElementById('hud-kp');
+      hudSfi.textContent = '136';
+      hudKp.textContent = '1.3';
+      setTimeout(function () {
+        const loading = document.getElementById('loading');
+        if (loading && !loading.classList.contains('loaded')) {
+          loading.querySelector('span').textContent = 'The 3D globe needs WebGL, which this browser could not start.';
+        }
+      }, 12000);
+    })();
+  </script>
+
   <script type="importmap">
   {
     "imports": {
@@ -863,6 +917,8 @@
     const manager = new THREE.LoadingManager(() => {
       if (loadingDiv) loadingDiv.classList.add('loaded');
     });
+    // A texture that fails to load must not leave "Loading Earth..." up forever.
+    manager.onError = () => { if (loadingDiv) loadingDiv.classList.add('loaded'); };
     const ml = new THREE.TextureLoader(manager);
 
     function loadTex(name, srgb) {
@@ -1148,12 +1204,8 @@
     scene.add(new THREE.AmbientLight(0x111122, 0.3));
 
     // ── HUD ────────────────────────────────────────────────────
-    const hudSfi = document.getElementById('hud-sfi');
-    const hudKp = document.getElementById('hud-kp');
     const hudSignals = document.getElementById('hud-signals');
     const hudBands = document.getElementById('hud-bands');
-    hudSfi.textContent = '136';
-    hudKp.textContent = '1.3';
 
     // ── Animation ──────────────────────────────────────────────
     const clock = new THREE.Clock();
