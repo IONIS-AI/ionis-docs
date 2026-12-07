@@ -2,8 +2,8 @@
 template: home.html
 description: >-
   IONIS predicts HF propagation using physics-constrained neural networks trained
-  on 14 billion real amateur radio observations. Open source, self-hosted,
-  outperforms VOACAP by 20 percentage points on live PSK Reporter data.
+  on signatures built from 10.2 billion real amateur radio observations. Open source, self-hosted, and every
+  result reproducible from the published data and code.
 ---
 
 # IONIS Sovereign AI Lab
@@ -28,29 +28,22 @@ One model predicts the signal level. A mode-aware threshold layer converts that 
 operational verdicts for six mode families — from WSPR at -28 dB to SSB at +5 dB. One
 forward pass, six answers.
 
-## Building on Traditional Prediction
+## Learning From What Was Actually Heard
 
-Tools like [VOACAP](https://www.voacap.com/) represent decades of ionospheric research and remain valuable
-references. But they have inherent limitations:
+Physics-based models such as [VOACAP](https://www.voacap.com/) represent decades of ionospheric research
+and remain valuable references. IONIS takes a different route: it learns from what the amateur radio
+networks actually recorded, and holds the result to ionospheric physics.
 
-- **Static models**: Based on historical averages, updated infrequently
-- **Single-mode focus**: Designed for SSB voice circuits, with no concept of digital mode thresholds
-- **Limited validation**: No feedback loop — predictions are never checked against observations
-- **Coarse resolution**: Monthly medians miss daily and hourly variations
-
-When FT8 operators use VOACAP and find "closed" paths that are wide open at -20 dB,
-that's not a VOACAP bug — it was never designed for the digital world.
-
-IONIS extends VOACAP's legacy by adding what it lacks: mode-aware thresholds, continuous
-learning from real-world observations, and a closed-loop feedback cycle. The two
-approaches validate each other — physics models provide theoretical grounding, while
-observational data reveals what actually happens.
+- **Mode-aware**: one prediction gives verdicts for WSPR, FT8, CW, RTTY and SSB, each against its own decode threshold
+- **Observed, not assumed**: trained on propagation signatures built from 10.2 billion real observations
+- **Held to physics**: deterministic rules close paths the ionosphere cannot support
+- **Checkable**: the data, the weights and the code are published, and the results reproduce from them
 
 ## The IONIS Approach
 
 IONIS is built on four pillars:
 
-1. **Massive observational data**: 14B+ radio contacts from four independent networks (WSPR, RBN, contest logs, and PSK Reporter)
+1. **Massive observational data**: 10.2 billion observations from five sources (WSPR, RBN, PSK Reporter, contest logs and DXpeditions), summarised into 175 million propagation signatures
 2. **Neural network with physics constraints**: The model can't violate known ionospheric physics
 3. **Mode-aware prediction**: One SNR prediction yields six operational verdicts (WSPR, FT8, CW, RTTY, SSB)
 4. **Closed-loop validation**: Live [PSK Reporter](https://pskreporter.info) data continuously scores the model against observations it has never seen
@@ -71,13 +64,13 @@ it does.
 
 | Metric | Value |
 |--------|-------|
-| **Pearson correlation** | +0.492 |
-| **RMSE** | 0.821σ (~5.5 dB) |
+| **Pearson correlation** | +0.459 |
+| **RMSE** | 0.835σ (~5.6 dB) |
 | **KI7MT operator tests** | 17/17 PASS |
 | **TST-900 band x time** | 9/11 |
 | **Parameters** | 205,621 |
 
-V22-gamma demonstrates consistent improvement over the ITS/NTIA reference model (VOACAP) on validated contest paths. PSK Reporter live validation confirms the model generalizes to data it has never seen. For digital modes (FT8, FT4, WSPR) and CW, IONIS provides predictions where no comparable reference model exists.
+V22-gamma passes all 17 operator-grounded tests and 9 of 11 band × time tests. Its known limits are documented on the [model card](https://huggingface.co/ionis-ai/ionis-v22-gamma) and worked on in the open: it predicts typical behaviour rather than a specific day, its day/night response is weak on the bands no physics rule covers, and paths with little training data are guesses (the [browser demo](https://huggingface.co/spaces/ionis-ai/path-prediction) flags them).
 
 ## Data Sources
 

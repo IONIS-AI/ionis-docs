@@ -2,7 +2,7 @@
 description: >-
   IonisGate neural network architecture for HF propagation prediction. Physics-constrained
   sidecars enforce solar flux and geomagnetic storm behavior. V22-gamma production model
-  with PhysicsOverrideLayer achieves Pearson +0.492, KI7MT 17/17, TST-900 9/11.
+  with PhysicsOverrideLayer achieves Pearson +0.459, KI7MT 17/17, TST-900 9/11.
 ---
 
 # IONIS Model
@@ -16,8 +16,8 @@ six mode-aware operational verdicts — from WSPR at -28 dB to SSB at +5 dB.
 | Metric | Value |
 |--------|-------|
 | **Architecture** | IonisGate (205,621 parameters) + PhysicsOverrideLayer |
-| **Pearson correlation** | +0.492 |
-| **RMSE** | 0.821σ (~5.5 dB) |
+| **Pearson correlation** | +0.459 |
+| **RMSE** | 0.835σ (~5.6 dB) |
 | **KI7MT operator tests** | 17/17 PASS |
 | **TST-900 band x time** | 9/11 |
 | **Checkpoint** | safetensors (805 KB) |
