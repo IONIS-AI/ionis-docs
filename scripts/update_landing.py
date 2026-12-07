@@ -156,6 +156,13 @@ def patch_html(html: str, data: dict) -> str:
         return re.sub(pattern, rf"\g<1>{value}\g<2>", text)
 
     html = replace_big_num("Observations", fmt_count(data["total_obs"]), html)
+    # Hero line ("N billion observations. One prediction."): whole billions, rounded down, so it
+    # never claims more than the live count.
+    html = re.sub(
+        r'(id="hero-obs">)[^<]*(<)',
+        rf"\g<1>{int(data['total_obs'] // 1_000_000_000)}\g<2>",
+        html,
+    )
     html = replace_big_num("Signatures", fmt_count(data["total_sigs"]), html)
     html = replace_big_num("GiB on Disk", fmt_disk(data["disk_gib"]), html)
 
