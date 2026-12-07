@@ -16,8 +16,8 @@ Automated test results from IONIS model evaluations.
 
     | Metric | V22-gamma | V20 Baseline |
     |--------|-----------|--------------|
-    | Pearson | **+0.492** | +0.4879 |
-    | RMSE | **0.821σ** | 0.862σ |
+    | Pearson | +0.459 | **+0.4879** |
+    | RMSE | **0.835σ** | 0.862σ |
     | KI7MT operator tests | **17/17** | 16/17 |
     | TST-900 band x time | **9/11** | — |
     | Parameters | **205,621** | 203,573 |

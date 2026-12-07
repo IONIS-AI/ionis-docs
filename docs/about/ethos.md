@@ -52,7 +52,7 @@ A model is useless if only one person can run it.
 Our research must yield tangible value for the operator at the key.
 
 * **Mode-Aware Answers:** IONIS answers the question every operator asks: *"Can I work this path right now, on my mode?"* One prediction yields verdicts for SSB, CW, RTTY, FT8, and WSPR — because the physics is the same, but the operational threshold is not.
-* **Actionable Intelligence:** We move beyond "average" predictions to real-time, data-driven insights. A path that VOACAP calls "closed" may be wide open for FT8 — IONIS tells you that.
+* **Actionable Intelligence:** One prediction says which modes a path can carry, and says plainly when the answer rests on plenty of data and when it is closer to a guess.
 * **Bridge Building:** We actively work to bridge the gap between distinct data silos (mapping machine spots from WSPR/PSK Reporter to human logs from contests) to create a unified view of propagation.
 
 ## Statement of Intent

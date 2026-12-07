@@ -16,8 +16,8 @@ This strips site-level noise and reveals the atmospheric transfer function.
 |---------|-----------|----------------------|
 | Training rows | 10M spots | 20M signatures |
 | Target | Individual SNR | Median SNR per bucket |
-| RMSE | 2.48 dB | **0.821σ** (V22-gamma) |
-| Pearson | +0.24 | **+0.492** (V22-gamma) |
+| RMSE | 2.48 dB | **0.835σ** (V22-gamma) |
+| Pearson | +0.24 | **+0.459** (V22-gamma) |
 
 ## Differential Learning Rate
 
@@ -72,5 +72,5 @@ The DNN receives **zero** direct solar/storm features. This forces the model to:
 ## Convergence
 
 Physics constraints remain positive throughout training. Aggregated signatures produce
-stronger physics response than raw spots. V22-gamma production achieves Pearson +0.492
-and RMSE 0.821σ after 100 epochs on MPS.
+stronger physics response than raw spots. V22-gamma production achieves Pearson +0.459
+and RMSE 0.835σ after 100 epochs on MPS.

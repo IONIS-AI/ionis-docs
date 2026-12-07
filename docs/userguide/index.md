@@ -15,17 +15,17 @@ frequency, time of day, and solar conditions.
 
 The model learns from propagation signatures built from 10.2 billion real-world amateur radio observations — WSPR beacons,
 Reverse Beacon Network spots, contest QSOs, and PSK Reporter — combined with solar
-flux and geomagnetic indices. Unlike traditional tools such as VOACAP, IONIS captures
-empirical propagation patterns directly from observed data.
+flux and geomagnetic indices. IONIS captures empirical propagation patterns directly
+from observed data.
 
 **Key metrics (V22-gamma + PhysicsOverrideLayer):**
 
-| Metric | IONIS V22-gamma | VOACAP |
-|--------|-----------------|--------|
-| Pearson correlation | **+0.492** | +0.0218 |
-| KI7MT operator tests | **17/17** | — |
-| TST-900 band x time | **9/11** | — |
-| RMSE | **0.821σ** | — |
+| Metric | IONIS V22-gamma |
+|--------|-----------------|
+| KI7MT operator tests | **17/17** |
+| TST-900 band × time | **9/11** |
+| Validation RMSE | **0.835σ** |
+| Validation Pearson correlation | **+0.459** |
 
 ## Installation
 
