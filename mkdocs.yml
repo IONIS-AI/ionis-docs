@@ -1,8 +1,8 @@
 site_name: IONIS — Ionospheric Neural Inference System
 site_description: >-
   IONIS predicts HF radio propagation using physics-constrained neural networks
-  trained on 14 billion amateur radio observations from WSPR, RBN, contest logs,
-  and PSK Reporter. Open source, self-hosted, no cloud dependencies.
+  trained on propagation signatures built from 10.2 billion amateur radio
+  observations (WSPR, RBN, PSK Reporter, contest logs and DXpeditions). Open source, self-hosted, no cloud dependencies.
 site_author: Gregory A. Beam (KI7MT), Agentics Labs LLC
 site_url: https://ionis-ai.com/
 repo_url: https://github.com/IONIS-AI/ionis-docs

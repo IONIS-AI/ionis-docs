@@ -102,8 +102,8 @@ This runs 29 operator-grounded tests: KI7MT 18/18 + TST-900 9/11.
 
 | Metric | Description | V22-gamma Result |
 |--------|-------------|------------------|
-| Pearson r | Correlation between predicted and observed SNR | +0.492 |
-| RMSE | Root mean squared error in sigma units | 0.821σ |
+| Pearson r | Correlation between predicted and observed SNR | +0.459 |
+| RMSE | Root mean squared error in sigma units | 0.835σ |
 | KI7MT operator tests | Operator-grounded physics gates | 17/17 |
 | TST-900 band x time | Band discrimination across time periods | 9/11 |
 
