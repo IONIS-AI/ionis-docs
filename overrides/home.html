@@ -862,8 +862,8 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      "three": "/assets/landing/three/three.module.min.js",
+      "three/addons/controls/OrbitControls.js": "/assets/landing/three/OrbitControls.js"
     }
   }
   </script>
@@ -912,7 +912,9 @@
     })));
 
     // ── Texture Loading ────────────────────────────────────────
-    const TEX = 'https://threejs.org/examples/textures/planets/';
+    // three.js 0.170.0 and its r170 example textures (MIT), served from this site so the globe
+    // does not depend on a CDN or on threejs.org being reachable from the visitor's browser.
+    const TEX = '/assets/landing/textures/';
     const loadingDiv = document.getElementById('loading');
     const manager = new THREE.LoadingManager(() => {
       if (loadingDiv) loadingDiv.classList.add('loaded');
