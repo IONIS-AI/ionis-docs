@@ -1,7 +1,7 @@
 ---
 description: >-
   Training methodology for the IONIS HF propagation model on Mac Studio M3 Ultra.
-  Aggregated signatures from 14B observations, HuberLoss, differential learning
+  Aggregated signatures from 10.2B observations, HuberLoss, differential learning
   rates, and physics-constrained sidecars that enforce ionospheric behavior.
 ---
 
