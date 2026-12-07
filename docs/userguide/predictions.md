@@ -92,11 +92,11 @@ signatures from ClickHouse.
 The easiest way to validate is with the `ionis-validate` CLI (no ClickHouse required):
 
 ```bash
-pip install ionis-validate
+uv tool install ionis-validate
 ionis-validate test
 ```
 
-This runs 29 operator-grounded tests: KI7MT 18/18 + TST-900 9/11.
+This runs the validation suite: 28 graded tests, KI7MT 17/17 + TST-900 9/11.
 
 ### Key Metrics
 

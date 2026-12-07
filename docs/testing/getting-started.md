@@ -2,78 +2,51 @@
 
 ## Prerequisites
 
-- Python 3.10+
+- [uv](https://docs.astral.sh/uv/) (Step 1 below installs it)
+- Python 3.10+, which uv downloads for you if you don't already have it
 - No GPU, no database, no special hardware
-
-!!! tip "Check your Python version"
-    Open a terminal (or Command Prompt on Windows) and run:
-
-    ```
-    python --version
-    ```
-
-    If you see `Python 3.10` or higher, you're good. If you don't have Python
-    installed, download it from [python.org](https://www.python.org/downloads/).
 
 ## Install
 
-!!! warning "Use a virtual environment"
-    We **strongly recommend** installing into a virtual environment, not
-    your system Python. This keeps your system clean and makes cleanup
-    easy — when you are done testing, just delete the folder.
+IONIS uses [uv](https://docs.astral.sh/uv/) to install its tools, the same as the QSO Graph MCP
+servers. uv puts `ionis-validate` in its own isolated environment, so it never touches your system
+Python, and it fetches a suitable Python for you if you don't have one.
 
-### Step 1 — Create a virtual environment
+### Step 1 — Install uv (once)
 
 === "Windows"
 
-    Open **Command Prompt** or **PowerShell**:
+    Open **PowerShell**:
 
     ```
-    python -m venv .venv
-    .venv\Scripts\activate
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
 
-=== "macOS"
+=== "macOS / Linux"
 
     Open **Terminal**:
 
-    ```
-    python3 -m venv .venv
-    source .venv/bin/activate
-    ```
-
-=== "Linux"
-
     ```bash
-    python3 -m venv .venv
-    source .venv/bin/activate
+    curl -LsSf https://astral.sh/uv/install.sh | sh
     ```
 
-You should see `(.venv)` at the start of your prompt. This means the
-virtual environment is active and all installs will go into the `.venv`
-folder instead of your system Python.
-
-!!! tip "Using uv instead"
-    If you have [uv](https://docs.astral.sh/uv/) installed, you can use
-    it for faster setup:
-
-    ```
-    uv venv .venv
-    source .venv/bin/activate      # macOS / Linux
-    .venv\Scripts\activate         # Windows
-    ```
+Then open a new terminal so `uv` is on your PATH. Other ways to install it are in the
+[uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
 
 ### Step 2 — Install ionis-validate
 
 ```
-pip install ionis-validate
+uv tool install ionis-validate
 ```
 
 This installs:
 
-- `ionis-validate` — the CLI tool
-- The V22-gamma model checkpoint and config (safetensors, ~50 MB)
-- PyTorch, NumPy, and safetensors (pulled automatically, ~800 MB)
+- `ionis-validate` — the CLI tool, on your PATH
+- The V22-gamma model weights and config (safetensors, under 1 MB)
+- PyTorch, NumPy and safetensors, pulled in automatically (several hundred MB)
+
+!!! tip "Just trying it?"
+    `uvx ionis-validate info` runs it once without installing anything.
 
 ## Verify Installation
 
@@ -130,7 +103,7 @@ The optional browser UI wraps every command in a point-and-click dashboard.
 Install the UI extras and launch:
 
 ```
-pip install "ionis-validate[ui]"
+uv tool install "ionis-validate[ui]"
 ionis-validate ui
 ```
 
@@ -139,22 +112,11 @@ Predict, Custom, Report, and Info.
 
 ## Cleanup
 
-When you are done testing, deactivate the virtual environment and delete
-the folder. Nothing else to uninstall.
+When you are done testing, one command removes it and everything it installed:
 
-=== "Windows"
-
-    ```
-    deactivate
-    rmdir /s /q .venv
-    ```
-
-=== "macOS / Linux"
-
-    ```bash
-    deactivate
-    rm -rf .venv
-    ```
+```
+uv tool uninstall ionis-validate
+```
 
 ## What's Next
 

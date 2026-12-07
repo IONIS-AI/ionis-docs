@@ -28,7 +28,7 @@ with the shipped checkpoint.
 
 ## Requirements
 
-- Python 3.10+
+- [uv](https://docs.astral.sh/uv/) (it fetches Python 3.10+ if needed)
 - ~1 GB disk (PyTorch + model checkpoint)
 - No GPU required (CPU inference)
 - No database, no special hardware
@@ -37,7 +37,7 @@ with the shipped checkpoint.
 ## Quick Start
 
 ```
-pip install ionis-validate
+uv tool install ionis-validate
 ```
 
 ```
