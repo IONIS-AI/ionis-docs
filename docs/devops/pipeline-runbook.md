@@ -409,9 +409,9 @@ clickhouse-client --host 10.60.1.1 --query "SELECT count() FROM wspr.bronze"
 
 ```bash
 cd $IONIS_WORKSPACE/ionis-training
-python3 -m venv .venv
+uv venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 ---
