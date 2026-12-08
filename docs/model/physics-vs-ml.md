@@ -7,14 +7,15 @@ description: >-
 
 # From Empirical Physics to Neural Prediction
 
-**While legacy tools like VOACAP rely on empirical formulas derived from 1960s
-ionospheric measurement campaigns, IONIS uses physics-constrained PyTorch
-neural networks to predict HF path viability from first principles of observed
-behavior. Trained on signatures built from 10.2 billion real amateur radio observations from WSPR,
-the Reverse Beacon Network, and contest logs, IONIS captures nonlinear
-ionospheric behaviors — sporadic-E openings, real-time solar variability,
-grey-line enhancement — that traditional mathematical models miss. On 1 million
-real contest paths, IONIS achieves 96.38% recall versus VOACAP's 75.82%.**
+**While VOACAP relies on empirical formulas derived from 1960s ionospheric
+measurement campaigns, IONIS uses physics-constrained PyTorch neural networks
+that learn from observed behaviour: signatures built from 10.2 billion real
+amateur radio observations from WSPR, the Reverse Beacon Network and contest
+logs. Where it stands today: it fits the paths it was trained on, it does not
+yet generalise to independent data, and its day/night response comes mostly
+from physics rules rather than from what it learned (see
+[What independent data shows](#what-independent-data-shows)). It does not
+model sporadic-E.**
 
 VOACAP (Voice of America Coverage Analysis Program) has been the standard HF
 propagation prediction tool since the 1980s. Built on decades of ionospheric
@@ -40,23 +41,49 @@ Both models were given 1M real contest QSOs (CQ WW, CQ WPX, ARRL DX — 2005
 to 2025) and asked: "was this band open?" Every QSO actually happened, so the
 ground truth is always YES.
 
+!!! warning "What this test can and can't show"
+    With every case a YES, recall only measures how often a model says "open".
+    A model that leans towards "open" scores well whether or not it can tell open
+    from closed, because the test contains no closed paths to get wrong. VOACAP's
+    lower recall may partly reflect it being more conservative, not less
+    accurate. The comparison is kept as a record of work done; it is not evidence
+    that IONIS predicts better.
+
 | Model | Recall | Delta |
 |-------|--------|-------|
 | IONIS V20 | **96.38%** | — |
 | VOACAP 0.7.5 | 75.82% | -20.56 pp |
 
-The gap was largest on **10m (+38.1 pp)** where VOACAP misses sporadic-E and
-day-to-day solar variability, and on **SSB (+22.6 pp)** — the mode VOACAP was
-specifically designed for.
+The gap was largest on **10m (+38.1 pp)** and on **SSB (+22.6 pp)**. Given the
+caveat above, those gaps say more about how readily each model calls a band
+open than about which is right.
 
 See [IONIS vs VOACAP Comparison](validation/step_i_voacap_comparison.md) for
 full results by mode and band.
 
-### Independent Live Validation
+### What independent data shows
 
-V20 achieved **84.14% recall** on 100K live PSK Reporter spots the model had
-never seen during training. This confirmed that IONIS generalizes to
-independent real-time data, not just historical patterns.
+V20 scored **84.14% recall** on 100K live PSK Reporter spots it had never seen.
+Like the contest test, every spot is a decode, so recall measures how often the
+model calls a heard path open, not whether it can tell open from closed.
+
+A stricter test of the current model, V22-gamma, compares predicted with
+observed **signal-to-noise ratio** on 8,366,893 PSK Reporter signature paths
+that it never trained on. The correlation is **+0.021** with the physics
+override (+0.011 without), with an RMSE of about 10 dB: **on independent data,
+its SNR predictions are essentially uncorrelated with what was observed.**
+
+The likely cause is the training target. Each signature is the median SNR of
+spots that were *decoded*, so hours when a path was closed are largely missing,
+and the model learned "how strong a path is when it is heard" rather than
+"whether it is open". PSK Reporter adds its own noise (mixed decoders,
+operator-entered CW and SSB reports, single stations dominating sparse paths).
+Operators and HamSCI researchers identified the problem, and the approach for
+the next version, learning the probability of a decode from listening
+opportunities, is being worked out in the open:
+[ionis-training#3](https://github.com/IONIS-AI/ionis-training/issues/3). The
+[model card](https://huggingface.co/ionis-ai/ionis-v22-gamma) carries the same
+result.
 
 ### Physics Constraints Hold
 
@@ -199,7 +226,7 @@ observations. Neither approach is complete on its own.
 
 The path forward combines both: use physics models to diagnose where the neural
 network is weak, use ionospheric models to provide features the neural network
-can't derive from radio data alone, and use the neural network to capture
+can't derive from radio data alone, and aim for the neural network to learn
 patterns that no empirical model can express — sporadic-E openings,
 trans-equatorial propagation, grey-line enhancement, and the thousands of
 subtle effects buried in 10.2 billion data points.
