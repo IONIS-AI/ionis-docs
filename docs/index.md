@@ -46,7 +46,7 @@ IONIS is built on four pillars:
 1. **Massive observational data**: 10.2 billion observations from five sources (WSPR, RBN, PSK Reporter, contest logs and DXpeditions), summarised into 175 million propagation signatures
 2. **Neural network with physics constraints**: The model can't violate known ionospheric physics
 3. **Mode-aware prediction**: One SNR prediction yields six operational verdicts (WSPR, FT8, CW, RTTY, SSB)
-4. **Closed-loop validation**: Live [PSK Reporter](https://pskreporter.info) data continuously scores the model against observations it has never seen
+4. **Open validation**: the model is scored against data it never trained on, and the results are published, including where it falls short. On independent [PSK Reporter](https://pskreporter.info) data, V22-gamma's SNR predictions are not yet correlated with what was observed; see [what independent data shows](model/physics-vs-ml.md#what-independent-data-shows)
 
 The model predicts signal-to-noise ratio — a physical quantity that is mode-agnostic.
 The threshold layer applies mode-specific decode limits to determine operational
