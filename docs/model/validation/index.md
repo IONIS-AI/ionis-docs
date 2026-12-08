@@ -53,9 +53,15 @@ coefficients. It has no concept of digital mode decode thresholds.
 
 ## [PSK Reporter](https://pskreporter.info) Acid Test (2026-02-10)
 
-!!! success "84.14% Recall on Independent Data — Model Generalizes"
+!!! note "84.14% recall on independent PSK Reporter spots (V20) — decodes only"
     Validated against 100K spots from 16.5M PSK Reporter observations.
     Real solar conditions (SFI=140, Kp=1.6). Data the model has never seen.
+
+    Every spot is a decode, so recall only measures how often the model calls a
+    heard path open; with no closed paths in the test, it can't show whether the
+    model tells open from closed. A stricter test of V22-gamma, predicted against
+    observed SNR on 8.37M PSK Reporter paths, found essentially no correlation
+    (+0.021). See [what independent data shows](../physics-vs-ml.md#what-independent-data-shows).
 
     | Test | Recall | Notes |
     |------|--------|-------|
