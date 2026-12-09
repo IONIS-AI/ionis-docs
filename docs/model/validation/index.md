@@ -80,7 +80,8 @@ coefficients. It has no concept of digital mode decode thresholds.
     heard path open; with no closed paths in the test, it can't show whether the
     model tells open from closed. A stricter test of V22-gamma, predicted against
     observed SNR on 8.37M PSK Reporter paths, found essentially no correlation
-    (+0.021). See [what independent data shows](../physics-vs-ml.md#what-independent-data-shows).
+    (+0.021). PSK Reporter wasn't a training source, so that test changes source
+    and paths together; the 3Y0K RBN test below is the same-source check. See [what independent data shows](../physics-vs-ml.md#what-independent-data-shows).
 
     | Test | Recall | Notes |
     |------|--------|-------|
