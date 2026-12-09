@@ -1,8 +1,8 @@
 ---
 description: >-
-  Head-to-head comparison of IONIS and VOACAP on 1 million contest QSO paths.
-  IONIS achieves 96.38% recall vs VOACAP's 75.82% — a 20.56 percentage point
-  advantage on real amateur radio contacts from 2005 to 2025.
+  Historical (February 2026) recall comparison of IONIS and VOACAP on 1 million
+  contest QSO paths, which are part of IONIS's training data. In-sample for IONIS;
+  completed QSOs only; not reproducible.
 ---
 
 # IONIS vs VOACAP Comparison
@@ -13,6 +13,13 @@ description: >-
 - **VOACAP Version:** [voacapl](https://github.com/jawatson/voacapl) 0.7.5 ([NTIA/ITS](https://www.its.bldrdoc.gov/) Method 30)
 
 ---
+
+!!! warning "Corrected December 2026"
+    This comparison was in-sample for IONIS: contest QSOs are part of IONIS's training recipe
+    (the contest anchors below). It also measures recall on QSOs that were completed, so it can't
+    show whether a model knows when a band is **closed**. The result tables were later recreated
+    empty and the figures can't be reproduced. For an out-of-sample test, see the
+    [Validation Overview](index.md#out-of-sample-test-3y0k-bouvet-island-march-2026).
 
 ## Summary
 
@@ -30,8 +37,7 @@ is which model correctly predicts that.
   Delta: +20.56 pp vs VOACAP
 ```
 
-IONIS showed a **20.56 percentage point** improvement over the reference
-model on real-world contest QSO recall.
+On these paths, which IONIS was trained on, IONIS's recall was 20.56 percentage points higher.
 
 ### Contest Anchoring
 
@@ -90,8 +96,8 @@ VOACAP parameters:
 - Total time: ~43 minutes
 - Errors: 0
 
-Results stored in `validation.step_i_voacap` (ClickHouse) for reproducible
-querying by either the 9975WX or M3 agent.
+Results were stored in `validation.step_i_voacap` (ClickHouse). That table was recreated empty
+in February 2026, so they can't be queried now.
 
 ---
 
@@ -106,8 +112,7 @@ RY        233,446      231,982     99.37%      183,392     78.72%      +20.6 pp
 DG         22,269       20,773     93.29%       18,397     82.84%      +10.4 pp
 ```
 
-**SSB breakthrough**: SSB (PH) recall reached **98.40%**.
-Contest anchoring taught the model what "voice-viable" actually looks like.
+SSB (PH) recall reached 98.40% on these in-sample contest paths.
 
 IONIS showed higher recall across all modes. The largest delta was SSB (+22.6 pp),
 which is notable because SSB voice circuits are VOACAP's primary design target.
@@ -128,32 +133,15 @@ Band      Total     IONIS TP    IONIS %    VOACAP TP   VOACAP %    IONIS vs VOAC
 
 ### Band Analysis
 
-**10m (98.60%)** — The biggest improvement. VOACAP misses sporadic-E and
-day-to-day solar variability. Contest anchoring taught IONIS that 10m paths
-actually work when conditions are right.
-
-**80m (97.60%)** — NVIS and ground-wave paths that VOACAP's ionospheric model
-doesn't capture. IONIS learned from real WSPR spots that include short-range
-contacts.
-
-**15m (93.59%)** — The contest ceiling taught the model what "open" really
-means on this band.
-
-**20m (96.16%)** — VOACAP uses monthly median SSN, missing day-to-day
-variability and sporadic-E openings that account for many contest QSOs on
-10m, especially at solar minimum. IONIS captures these from the training
-data distribution.
-
-**40m (84.71%)** and **20m (86.71%)** — VOACAP's strongest bands. These are
-the classic F2-layer DX bands where VOACAP's ionospheric model is most
-accurate. The remaining gap vs IONIS comes from edge cases: grey line
-enhancement, unusual propagation modes, and paths near the MUF limit.
+IONIS's higher recall on every band reflects scoring paths it was trained on. VOACAP's
+lowest recall was on 10m (60.46%), where it uses monthly median conditions and misses
+day-to-day variability. Nothing here shows IONIS capturing sporadic-E or grey-line propagation.
 
 ---
 
 ## Comparison Query
 
-Both tables live in ClickHouse and can be queried from either agent:
+The query used at the time (both tables are now empty):
 
 ```sql
 SELECT
@@ -186,18 +174,9 @@ Docs:          ionis-docs/docs/tools/voacapl.md
 
 ## Significance
 
-This is a direct comparison between a 1980s physics-based model (VOACAP)
-and a 2026 data-driven neural network (IONIS) on the same 1M paths.
-IONIS's advantage comes from:
-
-1. **Training on real propagation data** — 10.8B WSPR spots capture actual
-   ionospheric behavior including sporadic-E, grey line effects, and
-   short-range NVIS that physics models miss
-2. **Continuous solar features** — IONIS uses actual SFI/Kp values rather
-   than monthly median SSN
-3. **Learned geography** — the DNN trunk learns path-specific propagation
-   patterns (e.g., trans-equatorial, polar) from data rather than relying
-   on simplified ionospheric layer models
+This compared a physics-based model (VOACAP) with a data-driven network (IONIS) on 1M paths
+that IONIS had been trained on, so the gap in recall says how well IONIS fits its training data,
+not how it compares on new paths.
 
 VOACAP remains a valuable independent baseline: its 76% recall confirms
 that the contest QSO dataset is physically reasonable (these paths really
@@ -217,7 +196,5 @@ reference model exists. See the [Validation Overview](index.md) for the mode-awa
 recall staircase.
 
 !!! info "V22-gamma Note"
-    This is a V20 historical validation report. V22-gamma (Pearson +0.459,
-    RMSE 0.835σ) inherits V20's core physics and improves on it with solar
-    depression features and PhysicsOverrideLayer. The VOACAP comparison
-    methodology and results validated here remain foundational.
+    This is a historical validation report. V22-gamma's recorded figures (Pearson +0.459,
+    RMSE 0.835σ) are random-split fit on its training data, not generalisation.
