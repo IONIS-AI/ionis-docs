@@ -133,6 +133,10 @@ later stages, evaluated on their own.
 
 ## Credits
 
-Spot and noise data from WsprDaemon (https://wsprdaemon.org), CC BY 4.0 (Griffiths, Robinett and Elmore,
-*QEX*, 2020). Our thanks to everyone above, and to the HamSCI community for taking this seriously enough
+Spot and noise data from WsprDaemon (https://wsprdaemon.org), CC BY 4.0.
+
+The RMS and FFT noise measurements are described in G. Griffiths, R. Robinett and G. Elmore, "Estimating LF-HF
+Band Noise While Acquiring WSPR Spots", *QEX*, September/October 2020.
+
+Our thanks to everyone above, and to the HamSCI community for taking this seriously enough
 to tell us what was wrong.
