@@ -1,27 +1,27 @@
 ---
 description: >-
-  IONIS prediction quality measured by Pearson correlation against observed SNR.
-  V20 achieves +0.4879 on the validation set — 22x stronger correlation than
-  VOACAP's +0.0218 on the same paths.
+  Historical (February 2026) Pearson comparison of IONIS V13 and VOACAP on 100K
+  paths drawn from IONIS's own training data. In-sample for IONIS; not reproducible.
 ---
 
 # Prediction Quality (Pearson Correlation)
 
 **Date**: 2026-02-09
 **Status**: COMPLETE
-**Result**: IONIS showed +0.35 correlation improvement over reference model
+**Result**: IONIS V13 +0.3675 vs VOACAP +0.0218, on paths from IONIS's training data
 
-!!! note "V20 Production"
-    IONIS V20 achieves Pearson **+0.4879** — a substantial improvement
-    from the +0.3675 measured in this initial test.
+!!! warning "Corrected December 2026"
+    This February 2026 comparison favoured IONIS. Its 100K test paths were drawn from
+    `wspr.signatures_v2_terrestrial`, the data IONIS **V13** was trained on, so IONIS was scored
+    in-sample and VOACAP was not. The VOACAP results table was later recreated empty and the
+    figures can't be reproduced. On the first out-of-sample test, the 3Y0K DXpedition (March 2026),
+    VOACAP correlated better than V22-gamma; see the [Validation Overview](index.md#out-of-sample-test-3y0k-bouvet-island-march-2026).
 
 ---
 
 ## Objective
 
-The IONIS vs VOACAP comparison proved IONIS correctly identifies **if** a band is open (Recall). This test proves IONIS tracks the **quality** of the opening (Correlation).
-
-If IONIS has higher Pearson r than VOACAP against ground truth SNR, it doesn't just know the band is open—it knows how strong the signal will be.
+Compare how well IONIS and VOACAP track observed SNR (Pearson correlation) on the same paths.
 
 ---
 
@@ -108,7 +108,7 @@ VOACAP was calibrated for **Information Throughput**: when is a signal strong en
 | **VOACAP** | The **Mirror** — can it reflect a high-power beam? |
 | **IONIS** | The **Medium** — can any energy get through? |
 
-IONIS learned the "Deep-Tissue Physics" of the ionosphere from 10.8B observations. It knows that absorption is a **dimmer switch**, not an **off switch**.
+Because the test paths came from IONIS's training data, this comparison can't show what IONIS learned about the ionosphere.
 
 ---
 
@@ -118,7 +118,7 @@ IONIS learned the "Deep-Tissue Physics" of the ionosphere from 10.8B observation
 |------|----------|
 | Test script | `ionis-training/scripts/quality_test_ionis.py` |
 | Test paths | `validation.quality_test_paths` (ClickHouse) |
-| VOACAP results | `validation.quality_test_voacap` (ClickHouse) |
+| VOACAP results | `validation.quality_test_voacap` (ClickHouse; recreated empty in February 2026, results lost) |
 
 ---
 
@@ -126,7 +126,5 @@ IONIS learned the "Deep-Tissue Physics" of the ionosphere from 10.8B observation
 *IONIS — Ionospheric Neural Inference System (V20 Production)*
 
 !!! info "V22-gamma Note"
-    This is a V20 historical quality test. V22-gamma (Pearson +0.459,
-    RMSE 0.835σ) inherits V20's per-band prediction quality and improves
-    aggregate metrics through solar depression features. The per-band
-    Pearson analysis methodology validated here applies to V22-gamma.
+    This is a historical test of IONIS V13. V22-gamma's recorded figures (Pearson +0.459,
+    RMSE 0.835σ) are random-split fit on its training data, not generalisation.
