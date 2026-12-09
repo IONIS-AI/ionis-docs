@@ -72,6 +72,11 @@ observed **signal-to-noise ratio** on 8,366,893 PSK Reporter signature paths
 that it never trained on. The correlation is **+0.021** with the physics
 override (+0.011 without), with an RMSE of about 10 dB: **on independent data,
 its SNR predictions are essentially uncorrelated with what was observed.**
+PSK Reporter is also a source the model never trained on, so this test changes
+the source and the paths together and can't separate the two. A same-source
+test points the same way: on RBN spots from the 3Y0K DXpedition (March 2026, a
+region with no training data), the correlation was −0.05 over 548 paths. See the
+[Validation Overview](validation/index.md#out-of-sample-test-3y0k-bouvet-island-march-2026).
 
 The likely cause is the training target. Each signature is the median SNR of
 spots that were *decoded*, so hours when a path was closed are largely missing,
