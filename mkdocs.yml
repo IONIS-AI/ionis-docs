@@ -68,6 +68,7 @@ nav:
   - Model:
     - model/index.md
     - "Physics vs ML": model/physics-vs-ml.md
+    - "Next Model (V28)": model/v28-plan.md
     - Architecture:
       - IonisGate: model/architecture/ionisgate.md
       - Monotonic Sidecars: model/architecture/sidecars.md
