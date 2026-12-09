@@ -36,7 +36,7 @@ predictions from it with `ionis-validate` reproduces the stored predictions.
 | Source | Paths | V22-gamma Pearson | RMSE vs predicting the mean | VOACAP Pearson |
 |--------|-------|-------------------|-----------------------------|----------------|
 | RBN (source family V22-gamma was trained on) | 548 | −0.05 | 9.8 dB vs 8.5 dB | −0.10 |
-| PSK Reporter (never used in training) | 6,416 | −0.18 | 12.7 dB vs 7.4 dB | +0.16 |
+| PSK Reporter (never used in training) | 6,416 | −0.18 | 12.7 dB vs 7.4 dB | +0.15 |
 
 V22-gamma showed no skill on either source. The RBN sample is small, so treat it as indicative.
 The PSK Reporter test changes source and paths together, so it can't isolate either. VOACAP is
