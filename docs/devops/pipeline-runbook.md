@@ -451,6 +451,9 @@ python versions/v20/validate_v20_pskr.py
 | SFI sidecar | > +0.4 sigma | +0.482 sigma |
 | RMSE | < 0.87 sigma | 0.862 sigma |
 
+These criteria check that training reproduced V20 on a random split of its training data.
+They measure fit, not how the model does on paths it hasn't seen.
+
 ---
 
 ## Summary: Full Stack Build Order

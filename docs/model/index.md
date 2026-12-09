@@ -65,8 +65,9 @@ V22-gamma is validated against multiple independent benchmarks:
 2. **TST-900 band x time discrimination** — 9/11 across all HF bands and time periods
 3. **PhysicsOverrideLayer verification** — deterministic clamp fires on high-band night paths
 
-V20 historical validation (VOACAP comparison, PSK Reporter acid test) provides
-the foundation that V22-gamma inherits and improves upon.
+Out of sample, V22-gamma has shown no skill so far: on the 3Y0K DXpedition (March 2026),
+a region with no training data, its predictions didn't correlate with observed SNR. The V20-era
+VOACAP comparisons were in-sample for IONIS. See the [Validation Overview](validation/index.md).
 
 Read more: [Validation Overview](validation/index.md) |
 [Link Budget Battery](validation/v20_link_budget_battery.md)
